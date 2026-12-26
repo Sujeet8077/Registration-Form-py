@@ -59,8 +59,7 @@ def open_signup_page():
     if target_script is None:
         messagebox.showerror(
             "File Not Found",
-            "Registration page file nahi mili.\nExpected: registrationform.py ya Mukulregistrationform.py",
-        )
+            "Registration page file not found.")
         return
 
     try:
@@ -68,7 +67,7 @@ def open_signup_page():
         log_result(f"Redirected to Sign Up: {target_script.name}")
         root.destroy()
     except Exception as err:
-        messagebox.showerror("Redirect Error", f"Registration page open nahi ho paya:\n{err}")
+        messagebox.showerror("Redirect Error", f"Registration page has not opened:\n{err}")
 
 
 def test_db_connection():
@@ -86,7 +85,7 @@ def test_db_connection():
         db_status_var.set("DB Error: Connection failed")
         db_status_lbl.config(fg="#f87171")
         log_result(f"DB Test FAIL: {err}")
-        messagebox.showerror("Database Error", f"Database se connect nahi ho paya:\n{err}")
+        messagebox.showerror("Database Error", f"Cannot connect to Database:\n{err}")
     finally:
         if conn:
             conn.close()
@@ -108,8 +107,8 @@ def login_user():
     clear_login_inputs()
 
     if not email or not password:
-        log_result("FAIL: Email ya password khali hai.")
-        messagebox.showwarning("Missing Details", "कृपया Email और Password दोनों डालें।")
+        log_result("FAIL: Email and Password is Empty.")
+        messagebox.showwarning("Missing Details", "Enter Email and Password.")
         return
 
     conn = None
@@ -145,7 +144,7 @@ def login_user():
         db_status_var.set("DB Error: Connection failed")
         db_status_lbl.config(fg="#f87171")
         log_result(f"DB ERROR: {err}")
-        messagebox.showerror("Database Error", f"Database se connect nahi ho paya:\n{err}")
+        messagebox.showerror("Database Error", f"Cannot connect to Database:\n{err}")
     finally:
         if conn:
             conn.close()
